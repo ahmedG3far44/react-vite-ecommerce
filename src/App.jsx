@@ -1,10 +1,14 @@
 import { useMemo, useState } from 'react';
 import { categories, products } from './data/products.js';
 
+const appName = import.meta.env.VITE_APP_NAME || 'NORTHLINE';
+const currency = import.meta.env.VITE_CURRENCY || 'USD';
+const freeShippingThreshold = Number(import.meta.env.VITE_FREE_SHIPPING_THRESHOLD) || 100;
+
 function formatPrice(amount) {
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
-    currency: 'USD',
+    currency,
     maximumFractionDigits: 0,
   }).format(amount);
 }
@@ -73,8 +77,8 @@ export default function App() {
       <header className="site-header">
         <div className="container header-inner">
           <a className="brand" href="#top">
-            <span className="brand-mark" aria-hidden="true">N</span>
-            NORTHLINE
+            <span className="brand-mark" aria-hidden="true">{appName.charAt(0)}</span>
+            {appName}
           </a>
           <nav className="nav-links" aria-label="Main navigation">
             <a href="#collection">Collection</a>
@@ -186,7 +190,7 @@ export default function App() {
               <ul className="story-list">
                 <li>Small-batch production with minimal waste</li>
                 <li>Durable, naturally sourced materials</li>
-                <li>Free shipping on orders over $100</li>
+                <li>Free shipping on orders over {formatPrice(freeShippingThreshold)}</li>
               </ul>
             </div>
             <div className="story-panel">
@@ -227,8 +231,8 @@ export default function App() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <span className="brand"><span className="brand-mark" aria-hidden="true">N</span> NORTHLINE</span>
-          <p>© {new Date().getFullYear()} Northline Goods. Crafted for everyday living.</p>
+          <span className="brand"><span className="brand-mark" aria-hidden="true">{appName.charAt(0)}</span> {appName}</span>
+          <p>© {new Date().getFullYear()} {appName} Goods. Crafted for everyday living.</p>
         </div>
       </footer>
 
@@ -270,7 +274,9 @@ export default function App() {
                 <div className="drawer-footer">
                   <div className="subtotal"><span>Subtotal</span><strong>{formatPrice(subtotal)}</strong></div>
                   <p className="shipping-note">
-                    {subtotal >= 100 ? 'You unlocked free shipping.' : `${formatPrice(100 - subtotal)} away from free shipping.`}
+                    {subtotal >= freeShippingThreshold
+                      ? 'You unlocked free shipping.'
+                      : `${formatPrice(freeShippingThreshold - subtotal)} away from free shipping.`}
                   </p>
                   <button type="button" className="btn btn-primary btn-full" onClick={() => setIsCartOpen(false)}>
                     Continue shopping

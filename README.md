@@ -11,10 +11,28 @@ A responsive e-commerce landing page built with **React 19** and **Vite**. It in
 - Newsletter form with client-side confirmation state
 - Responsive layout for desktop, tablet, and mobile
 
+## Environment Variables
+
+Copy the committed `.env.example` file to `.env` to customize the storefront:
+
+```bash
+cp .env.example .env
+# PowerShell: Copy-Item .env.example .env
+```
+
+`.env` is listed in `.gitignore` and is never committed; only `.env.example` is tracked. Vite only exposes variables prefixed with `VITE_` to the browser.
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `VITE_APP_NAME` | `NORTHLINE` | Store name displayed in the header, footer, and brand mark |
+| `VITE_CURRENCY` | `USD` | ISO 4217 currency code used by `Intl.NumberFormat` |
+| `VITE_FREE_SHIPPING_THRESHOLD` | `100` | Subtotal required for free shipping |
+
 ## Getting Started
 
 ```bash
 npm install
+cp .env.example .env
 npm run dev
 ```
 
