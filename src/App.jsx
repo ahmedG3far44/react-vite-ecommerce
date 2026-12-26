@@ -78,11 +78,11 @@ export default function App() {
         <div className="container header-inner">
           <a className="brand" href="#top">
             <span className="brand-mark" aria-hidden="true">{appName.charAt(0)}</span>
-            {appName}
+            {appName} Ahmed G3far
           </a>
           <nav className="nav-links" aria-label="Main navigation">
             <a href="#collection">Collection</a>
-            <a href="#story">Our Story</a>
+            <a href="#story">About us</a>
             <a href="#newsletter">Newsletter</a>
           </nav>
           <button
