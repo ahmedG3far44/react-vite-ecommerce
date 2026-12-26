@@ -77,8 +77,8 @@ export default function App() {
       <header className="site-header">
         <div className="container header-inner">
           <a className="brand" href="#top">
-            <span className="brand-mark" aria-hidden="true">{appName.charAt(0)}</span>
-            {appName}
+            <span className="brand-mark" aria-hidden="true">A3</span>
+            Ahmed G3far
           </a>
           <nav className="nav-links" aria-label="Main navigation">
             <a href="#collection">Collection</a>
